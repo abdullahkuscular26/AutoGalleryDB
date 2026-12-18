@@ -1,498 +1,473 @@
-# \# AutoGalleryDB
+﻿# AutoGalleryDB
 
-# 
 
-# A car dealership database management project built with \*\*MySQL 8.4\*\*, \*\*Docker Compose\*\*, and \*\*Python\*\*.
 
-# 
+A car dealership database management project built with **MySQL 8.4**, **Docker Compose**, and **Python**.
 
-# The project demonstrates relational database design, SQL queries, database views, indexes, user permissions, and Python database connectivity.
 
-# 
 
-# \## Technologies
+The project demonstrates relational database design, SQL queries, database views, indexes, user permissions, and Python database connectivity.
 
-# 
 
-# \- MySQL 8.4
 
-# \- Docker Desktop and Docker Compose
+## Technologies
 
-# \- Python 3.10+
 
-# \- mysql-connector-python
 
-# 
+* MySQL 8.4
+* Docker Desktop and Docker Compose
+* Python 3.10+
+* mysql-connector-python
 
-# \## Project structure
 
-# 
 
-# ```text
+## Project structure
 
-# AutoGalleryDB/
 
-# │
 
-# ├── app/
+AutoGalleryDB/
 
-# │   ├── main.py
+|-- app/
 
-# │   ├── requirements.txt
+|   |-- main.py
 
-# │   ├── config.example.json
+|   |-- requirements.txt
 
-# │   └── config.json          # Created locally; not committed
+|   |-- config.example.json
 
-# │
+|-- init/
 
-# ├── init/
+|   |-- 00\_grant.sh
 
-# │   ├── 00\_grant.sh
+|   |-- 01\_schema.sql
 
-# │   ├── 01\_schema.sql
+|   |-- 02\_data.sql
 
-# │   └── 02\_data.sql
+|-- .env.example
 
-# │
+|-- .gitignore
 
-# ├── .env.example
+|-- compose.yaml
 
-# ├── .gitignore
+|-- database-diagram.png
 
-# ├── compose.yaml
+|-- queries.sql
 
-# └── README.md
+|-- reflektion.pdf
 
-# ```
+|-- README.md
 
-# 
 
-# \## Requirements
 
-# 
 
-# Before starting, install:
 
-# 
+## Requirements
 
-# 1\. Docker Desktop
 
-# 2\. Python 3.10 or newer
 
-# 3\. Git (optional, for cloning the repository)
+Before starting, install:
 
-# 
 
-# Make sure Docker Desktop is running.
 
-# 
+1. Docker Desktop
+2. Python 3.10 or newer
+3. Git (optional, for cloning the repository)
 
-# \## 1. Download the project
 
-# 
 
-# Clone the repository:
+Make sure Docker Desktop is running.
 
-# 
 
-# ```bash
 
-# git clone YOUR\_REPOSITORY\_URL
+## 1\. Download the project
 
-# cd AutoGalleryDB
 
-# ```
 
-# 
+Clone the repository:
 
-# Alternatively, download the repository as a ZIP file and extract it.
 
-# 
 
-# \## 2. Configure environment variables
+```bash
 
-# 
+git clone YOUR\_REPOSITORY\_URL
 
-# Create your local `.env` file from the example.
+cd AutoGalleryDB
 
-# 
+```
 
-# \*\*Windows PowerShell:\*\*
 
-# 
 
-# ```powershell
+Alternatively, download the repository as a ZIP file and extract it.
 
-# Copy-Item .env.example .env
 
-# ```
 
-# 
+## 2\. Configure environment variables
 
-# \*\*macOS / Linux:\*\*
 
-# 
 
-# ```bash
+Create your local `.env` file from the example.
 
-# cp .env.example .env
 
-# ```
 
-# 
+**Windows PowerShell:**
 
-# Open `.env` and set your own passwords:
 
-# 
 
-# ```env
+```powershell
 
-# MYSQL\_ROOT\_PASSWORD=YourRootPassword
+Copy-Item .env.example .env
 
-# MYSQL\_PROJECT\_PASSWORD=YourProjectPassword
+```
 
-# MYSQL\_APP\_PASSWORD=YourAppPassword
 
-# ```
 
-# 
+**macOS / Linux:**
 
-# Do not commit your `.env` file to GitHub.
 
-# 
 
-# \## 3. Start the database
+```bash
 
-# 
+cp .env.example .env
 
-# Run:
+```
 
-# 
 
-# ```bash
 
-# docker compose up -d
+Open `.env` and set your own passwords:
 
-# ```
 
-# 
 
-# Check the database status:
+```env
 
-# 
+MYSQL\_ROOT\_PASSWORD=YourRootPassword
 
-# ```bash
+MYSQL\_PROJECT\_PASSWORD=YourProjectPassword
 
-# docker compose ps
+MYSQL\_APP\_PASSWORD=YourAppPassword
 
-# ```
+```
 
-# 
 
-# Wait until the MySQL service shows \*\*healthy\*\*.
 
-# 
+Do not commit your `.env` file to GitHub.
 
-# The database is configured to use port `3314` on your local computer.
 
-# 
 
-# If this port is already in use, change the host port in `compose.yaml` and update the port in `app/config.example.json` to match.
+## 3\. Start the database
 
-# 
 
-# \## 4. Database initialization
 
-# 
+Run:
 
-# When the database starts for the first time with an empty Docker volume, the initialization scripts run automatically in alphabetical order:
 
-# 
 
-# 1\. `00\_grant.sh` – configures database user permissions.
+```bash
 
-# 2\. `01\_schema.sql` – creates the database tables, relationships, view, and indexes.
+docker compose up -d
 
-# 3\. `02\_data.sql` – inserts sample data.
+```
 
-# 
 
-# The initialization scripts are not executed again when an existing database volume is reused.
 
-# 
+Check the database status:
 
-# \## 5. Configure the Python application
 
-# 
 
-# Create a local configuration file:
+```bash
 
-# 
+docker compose ps
 
-# \*\*Windows PowerShell:\*\*
+```
 
-# 
 
-# ```powershell
 
-# Copy-Item .\\app\\config.example.json .\\app\\config.json
+Wait until the MySQL service shows **healthy**.
 
-# ```
 
-# 
 
-# Open `app/config.json` and enter the same application password that you configured as `MYSQL\_APP\_PASSWORD` in `.env`.
+The database is configured to use port `3314` on your local computer.
 
-# 
 
-# Example:
 
-# 
+If this port is already in use, change the host port in `compose.yaml` and update the port in `app/config.example.json` to match.
 
-# ```json
 
-# {
 
-# &#x20;   "host": "127.0.0.1",
+## 4\. Database initialization
 
-# &#x20;   "port": 3314,
 
-# &#x20;   "user": "autogallery\_app",
 
-# &#x20;   "password": "YourAppPassword",
+When the database starts for the first time with an empty Docker volume, the initialization scripts run automatically in alphabetical order:
 
-# &#x20;   "database": "AutoGalleryDB"
 
-# }
 
-# ```
+1. `00\_grant.sh` â€“ configures database user permissions.
+2. `01\_schema.sql` â€“ creates the database tables, relationships, view, and indexes.
+3. `02\_data.sql` â€“ inserts sample data.
 
-# 
 
-# The local `config.json` file is excluded from Git.
 
-# 
+The initialization scripts are not executed again when an existing database volume is reused.
 
-# \## 6. Install Python dependencies
 
-# 
 
-# From the project root, run:
+## 5\. Configure the Python application
 
-# 
 
-# ```powershell
 
-# py -m pip install -r .\\app\\requirements.txt
+Create a local configuration file:
 
-# ```
 
-# 
 
-# \## 7. Run the application
+**Windows PowerShell:**
 
-# 
 
-# Run:
 
-# 
+```powershell
 
-# ```powershell
+Copy-Item .\\app\\config.example.json .\\app\\config.json
 
-# py .\\app\\main.py
+```
 
-# ```
 
-# 
 
-# The application connects to MySQL and demonstrates database operations, including the customer sales report and database error handling.
+Open `app/config.json` and enter the same application password that you configured as `MYSQL\_APP\_PASSWORD` in `.env`.
 
-# 
 
-# \## Database design
 
-# 
+Example:
 
-# The database contains five main tables:
 
-# 
 
-# | Table | Description |
+```json
 
-# |---|---|
+{
 
-# | Cars | Stores vehicle information |
+\&#x20;   "host": "127.0.0.1",
 
-# | Customers | Stores customer information |
+\&#x20;   "port": 3314,
 
-# | Sales | Stores vehicle sales |
+\&#x20;   "user": "autogallery\_app",
 
-# | Extras | Stores additional vehicle equipment |
+\&#x20;   "password": "YourAppPassword",
 
-# | CarExtras | Connects cars with extras |
+\&#x20;   "database": "AutoGalleryDB"
 
-# 
+}
 
-# \### Database features
+```
 
-# 
 
-# \- Primary keys and foreign keys
 
-# \- NOT NULL constraints
+The local `config.json` file is excluded from Git.
 
-# \- DEFAULT values
 
-# \- CHECK constraints
 
-# \- UNIQUE constraints where required
+## 6\. Install Python dependencies
 
-# \- A view named `v\_CustomerSalesReport`
 
-# \- An index named `idx\_cars\_status\_brand`
 
-# \- SQL queries using filtering, sorting, aggregation, and joins
+From the project root, run:
 
-# \- Python integration with MySQL
 
-# 
 
-# \## Database users and permissions
+```powershell
 
-# 
+py -m pip install -r .\\app\\requirements.txt
 
-# The project uses separate database users:
+```
 
-# 
 
-# \- `root`: administrative database access.
 
-# \- `project`: development and database management access.
+## 7\. Run the application
 
-# \- `autogallery\_app`: application access with SELECT, INSERT, UPDATE, and DELETE permissions on the project database.
 
-# 
 
-# The application user does not receive administrative privileges.
+Run:
 
-# 
 
-# \## Useful Docker commands
 
-# 
+```powershell
 
-# Check running services:
+py .\\app\\main.py
 
-# 
+```
 
-# ```powershell
 
-# docker compose ps
 
-# ```
+The application connects to MySQL and demonstrates database operations, including the customer sales report and database error handling.
 
-# 
 
-# View database logs:
 
-# 
+## Database design
 
-# ```powershell
 
-# docker compose logs mysql
 
-# ```
+The database contains five main tables:
 
-# 
 
-# Stop the project:
 
-# 
+| Table | Description |
 
-# ```powershell
+|---|---|
 
-# docker compose down
+| Cars | Stores vehicle information |
 
-# ```
+| Customers | Stores customer information |
 
-# 
+| Sales | Stores vehicle sales |
 
-# Start it again:
+| Extras | Stores additional vehicle equipment |
 
-# 
+| CarExtras | Connects cars with extras |
 
-# ```powershell
 
-# docker compose up -d
 
-# ```
+### Database features
 
-# 
 
-# \*\*Important:\*\* The following command removes the project's Docker volume, including its database data. Use it only when you intentionally want to reset the database:
 
-# 
+* Primary keys and foreign keys
+* NOT NULL constraints
+* DEFAULT values
+* CHECK constraints
+* UNIQUE constraints where required
+* A view named `v\_CustomerSalesReport`
+* An index named `idx\_cars\_status\_brand`
+* SQL queries using filtering, sorting, aggregation, and joins
+* Python integration with MySQL
 
-# ```powershell
 
-# docker compose down -v
 
-# ```
+## Database users and permissions
 
-# 
 
-# \## Backup and restore
 
-# 
+The project uses separate database users:
 
-# Create a database backup while the database is running:
 
-# 
 
-# ```powershell
+* `root`: administrative database access.
+* `project`: development and database management access.
+* `autogallery\_app`: application access with SELECT, INSERT, UPDATE, and DELETE permissions on the project database.
 
-# docker compose exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL\_ROOT\_PASSWORD" AutoGalleryDB' > backup.sql
 
-# ```
 
-# 
+The application user does not receive administrative privileges.
 
-# Restore a backup into an empty database:
 
-# 
 
-# ```powershell
+## Useful Docker commands
 
-# Get-Content .\\backup.sql -Raw | docker compose exec -T mysql sh -c 'exec mysql -uroot -p"$MYSQL\_ROOT\_PASSWORD" AutoGalleryDB'
 
-# ```
 
-# 
+Check running services:
 
-# The restore procedure should be performed on an empty database to avoid conflicts with existing tables and data. Test backup and restore separately before relying on them.
 
-# 
 
-# \## Security notes
+```powershell
 
-# 
+docker compose ps
 
-# \- Never commit `.env` or `app/config.json`.
+```
 
-# \- Use your own passwords instead of the example values.
 
-# \- Do not expose the MySQL port publicly.
 
-# \- The database port is bound to `127.0.0.1` for local development.
+View database logs:
 
-# \- The application uses a separate database account with limited permissions.
 
-# 
 
-# \## License
+```powershell
 
-# 
+docker compose logs mysql
 
-# This project was created for educational purposes as part of a Database Techniques course.
+```
+
+
+
+Stop the project:
+
+
+
+```powershell
+
+docker compose down
+
+```
+
+
+
+Start it again:
+
+
+
+```powershell
+
+docker compose up -d
+
+```
+
+
+
+**Important:** The following command removes the project's Docker volume, including its database data. Use it only when you intentionally want to reset the database:
+
+
+
+```powershell
+
+docker compose down -v
+
+```
+
+
+
+## Backup and restore
+
+
+
+Create a database backup while the database is running:
+
+
+
+```powershell
+
+docker compose exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL\_ROOT\_PASSWORD" AutoGalleryDB' > backup.sql
+
+```
+
+
+
+Restore a backup into an empty database:
+
+
+
+```powershell
+
+Get-Content .\\backup.sql -Raw | docker compose exec -T mysql sh -c 'exec mysql -uroot -p"$MYSQL\_ROOT\_PASSWORD" AutoGalleryDB'
+
+```
+
+
+
+The restore procedure should be performed on an empty database to avoid conflicts with existing tables and data. Test backup and restore separately before relying on them.
+
+
+
+## Security notes
+
+
+
+* Never commit `.env` or `app/config.json`.
+* Use your own passwords instead of the example values.
+* Do not expose the MySQL port publicly.
+* The database port is bound to `127.0.0.1` for local development.
+* The application uses a separate database account with limited permissions.
+
+
+
+## License
+
+
+
+This project was created for educational purposes as part of a Database Techniques course.
 
