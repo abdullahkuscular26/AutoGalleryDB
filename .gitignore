@@ -1,0 +1,21 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+app/config.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Database backups and local exports
+backup.sql
+*.sql.bak
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

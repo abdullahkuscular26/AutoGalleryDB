@@ -1,0 +1,7 @@
+{
+    "host": "127.0.0.1",
+    "port": 3314,
+    "user": "autogallery_app",
+    "password": "SET_THIS_TO_MYSQL_APP_PASSWORD_FROM_ENV",
+    "database": "AutoGalleryDB"
+}
